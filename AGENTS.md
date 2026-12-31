@@ -1,8 +1,8 @@
 # LumiPult AI Lighting Planner Guide (`AGENTS.md`)
 
-このドキュメントは、AI エージェントが **LumiPult MCP Server (`lumipult-mcp`)** を使って、照明知識を持つユーザー（プランナー／演出家／オペレーター）の指示から **破綻のない 3D 照明プラン（`.lumipult`）を作成・検証・ライブ出力** するための標準ガイドです。
+このドキュメントは、AI エージェントが **LumiPult 本体内蔵 MCP Server（Streamable HTTP: `http://127.0.0.1:9455/mcp`）** を使って、照明知識を持つユーザー（プランナー／演出家／オペレーター）の指示から **破綻のない 3D 照明プラン（`.lumipult`）を作成・検証・ライブ出力** するための標準ガイドです。
 
-> **配布元**: 本ファイルは LumiPult リポジトリの `templates/AGENTS.lumipult.md` および `lumipult-mcp`（Resource `lumipult://guide/agents` / Tool `get_lighting_guide`・`export_agent_guide`）から同一内容で提供されています。
+> **配布元**: 本ファイルは LumiPult の MCP Resource `lumipult://guide/agents` / Tool `get_lighting_guide`・`export_agent_guide` および公開リポジトリから同一内容で提供されています。
 
 ---
 
@@ -84,10 +84,10 @@
 6. **プラグイン連動設定（必要な場合のみ）**
    - 先に `list_installed_plugins` で導入済みプラグインの `source`・`mockPresets`・`sampleMappings` を確認する。
    - `set_event_mappings` で `state`（Layer 0）や `trigger`（Layer 1+）を実在する `cueId` へ紐づける。
-7. **保存＆ライブプレビュー反映**
-   - `save_project` で `.lumipult` ファイルを保存する。
-   - **重要**: MCP サーバーは独自メモリ上で編集するため、LumiPult デスクトップアプリ起動中は必ず **`live_control({ action: "push_project" })`** を呼んで 3D ビューポートへ同期する。
-   - その後、`live_control({ action: "play_cue", cueId, layer })` と **`live_control({ action: "live_dmx" })`** で実際の出力 DMX 値まで最終確認する（アプリ未起動ならオフライン保存だけで完了し、ユーザーへファイルパスを案内する）。
+7. **保存＆ライブプレビュー確認**
+   - LumiPult 本体内蔵の Streamable HTTP MCP（`http://127.0.0.1:9455/mcp`）へ接続している場合、**LumiPult 画面で開いているプロジェクトが直接同期対象になり、AI の編集は即座に 3D ビューポートへ自動反映されます**（手動の `pull_project` / `push_project` は不要です）。
+   - `live_control({ action: "play_cue", cueId, layer })` と **`live_control({ action: "live_dmx" })`** で実際の出力 DMX 値まで最終確認する。
+   - `save_project` で `.lumipult` ファイルを保存する（相対パス指定時は既定の書き込み可能ディレクトリ `Documents/LumiPult` 等へ保存される）。
 
 ---
 
@@ -96,5 +96,5 @@
 - [ ] `validate_patch` が `ok: true`（DMX 重複・512ch 超過なし）
 - [ ] 全 Cue に `Q#` 番号と現場オペレーターが迷わない `notes` が入っている
 - [ ] `inspect_cue` で真っ暗な空 Cue や意図しないチャンネルが残っていないことを確認済み
+- [ ] `live_control({ action: "play_cue" })` / `live_dmx` で 3D 画面・実出力 DMX 値を確認済み
 - [ ] `save_project` で保存した `.lumipult` のパスをユーザーへ共有済み
-- [ ] デスクトップ起動中なら `live_control({ action: "push_project" })` で 3D 画面へ反映済み
