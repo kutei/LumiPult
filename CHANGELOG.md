@@ -2,6 +2,24 @@
 
 All notable releases of **LumiPult** are documented in this file.
 
+## [v2.0.0]
+
+### New Features
+- **Built-in Streamable HTTP MCP Server (`http://127.0.0.1:9455/mcp`)**: Embedded MCP JSON-RPC 2.0 server directly inside LumiPult Desktop — connect AI clients with a single URL (no external binary setup required).
+- **Live Bidirectional MCP ↔ UI Project Sync**: AI agents read the exact currently open project (including unsaved UI edits via `GET /api/project` / embedded `/mcp`) and every mutation reflects live in the 3D viewport and 30Hz DMX engine automatically.
+- **All-in-One Desktop Installers & Multi-Root Plugin Discovery**: Windows (`.exe` / `.msi`) and macOS (`.dmg`) installers now bundle built-in plugins (`lumipult-plugin-attracts`) and fixture data out of the box, while also scanning the user plugins folder (`<app_data_dir>/plugins`) with user override precedence.
+
+### Improvements & Bug Fixes
+- **Event Mapping Matrix (Multi-AND Conditions & `Hold (ms)`)**:
+  - Fixed an issue where only `conditions[0]` was displayed and editing it silently erased conditions `[1..]`. All AND conditions are now displayed with `IF`/`AND` badges and support non-destructive editing, `+ AND` addition, and per-condition `×` removal.
+  - Trigger rules with 0 conditions (`conditions: []`) now clearly show `条件なし` instead of a dummy `phase == ""` input.
+  - Added `Hold (ms)` viewing and editing directly in the matrix for Layer 1+ Override rules (showing target Cue defaults as placeholder).
+- **Cue FX Studio — Searchable Target Picker**:
+  - Replaced flat group pill buttons in the Cue FX header with a compact `Targets` summary trigger + upward-opening searchable **Target Picker** popover, fixing header text overlap with many groups and scaling cleanly to large group lists.
+  - Added individual fixture checkboxes inside the picker and preserved each group's defined fixture ordering (e.g., clockwise ring chases).
+- **Writable Default Projects Directory**: Separated relative `.lumipult` save targets (`Documents/LumiPult` in installed builds) from read-only bundled resource directories so AI `save_project` calls never fail with permission errors.
+- **Simplified `Settings -> MCP Server` UI**: Streamlined setup to 1-click Streamable HTTP `mcpServers JSON` / `URL Only` copy and writable default save folder display.
+
 ## [v1.0.0]
 
 ### Highlights

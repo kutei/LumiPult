@@ -12,10 +12,9 @@
 
 | プラットフォーム | 配布ファイル | 内容 |
 | :--- | :--- | :--- |
-| **Windows (x64)** | `LumiPult_<version>_x64-setup.exe` / `.msi` | LumiPult デスクトップアプリ（インストーラー） |
-| **Windows (x64)** | `LumiPult-tools_<version>_windows-x64.zip` | `lumipult-mcp.exe`・プラグイン・`AGENTS.md` |
-| **macOS** | `LumiPult_<version>_*.dmg` | LumiPult デスクトップアプリ（ディスクイメージ） |
-| **macOS** | `LumiPult-tools_<version>_macos.tar.gz` | `lumipult-mcp`・プラグイン・`AGENTS.md` |
+| **Windows (x64)** | `LumiPult_<version>_x64-setup.exe` / `.msi` | オールインワン・インストーラー（LumiPult 本体＋内蔵 Streamable HTTP MCP＋標準プラグイン同梱） |
+| **macOS** | `LumiPult_<version>_*.dmg` | オールインワン・ディスクイメージ（LumiPult 本体＋内蔵 Streamable HTTP MCP＋標準プラグイン同梱） |
+| **補助アーカイブ（任意）** | `LumiPult-tools_<version>_windows-x64.zip` / `macos-*.tar.gz` | プラグイン単体バイナリ・`AGENTS.md`（単体利用向け） |
 
 ---
 
@@ -25,7 +24,7 @@
 - **Program モード**: Groups / Locate / Highlight / Color & Position Palettes / Pan Fan・Cue List（`Update Selected` / `Record as New` / `+ New Empty`）・灯体グループ化 Manual Faders・フローティング DMX Output Sheet（ショートカット `D`）
 - **Per-Cue Time-Varying Effects（Cue FX）**: 各 Cue に複数の時間変化エフェクト（Dimmer Wave / Breathe / Strobe / Sparkle / Rainbow / 2-Color Chase / Pan-Tilt Sweep / Circle / Figure-8 / Zoom Pulse）を格納し、Phase Spread・Symmetry（Center-Out 等）・BPM Tap・クロスフェード連動で再生
 - **Live モード**: Master Cue Stack（`GO` / `BACK` / `PAUSE` / Momentary `Flash` / `Release L1`）・Art-Net 出力（既定 30Hz）・MIDI コントローラー直結・外部プラグイン連携（WebSocket 汎用プロトコル）
-- **AI 照明プランニング（MCP Server）**: `lumipult-mcp` と同梱の [AGENTS.md](./AGENTS.md) により、AI エージェントと対話しながら 3D 照明プランの設計・検証・ライブ出力が可能（アプリ内 `Settings -> MCP Server` から設定 JSON を 1 クリックコピー）
+- **AI 照明プランニング（内蔵 Streamable HTTP MCP Server）**: 外部バイナリ不要で `http://127.0.0.1:9455/mcp` へ URL 1 行で接続可能。同梱の [AGENTS.md](./AGENTS.md) ガイドと画面プロジェクトのリアルタイム双方向同期により、AI エージェントと対話しながら 3D 照明プランの設計・検証・ライブ出力が行えます（アプリ内 `Settings -> MCP Server` から 1 クリックコピー）
 
 ---
 
