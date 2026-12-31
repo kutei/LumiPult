@@ -1,6 +1,6 @@
-# LumiPult — 3D Stage Lighting Planner & DMX Console
+# LumiPult（ルミプルト）— 3D Stage Lighting Planner & DMX Console
 
-**LumiPult** は、3D ステージビジュアライザー・マルチユニバース DMX/Art-Net 出力・Per-Cue 時間変化エフェクト（Cue FX）・MIDI 入力・外部イベント連携プラグイン・AI MCP プランニングを統合したデスクトップ照明プランナー／コンソールです。
+**LumiPult（読み：ルミプルト）** は、3D ステージビジュアライザー・マルチユニバース DMX/Art-Net 出力・Per-Cue 時間変化エフェクト（Cue FX）・MIDI 入力・外部イベント連携プラグイン・AI MCP プランニングを統合したデスクトップ照明プランナー／コンソールです。
 
 > 本リポジトリは **LumiPult の公式バイナリ配布および公開ドキュメント専用リポジトリ** です。
 
