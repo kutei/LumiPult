@@ -36,3 +36,10 @@ LumiPult は `v1.0.0` を起点にセマンティックバージョニングを�
 - **Patch (`x.y.Z`)**: バグ修正・細部調整
 
 変更履歴は [CHANGELOG.md](./CHANGELOG.md) を参照してください。
+
+---
+
+## クレジット・商標表記
+
+- Art-Net™ Designed by and Copyright Artistic Licence Engineering Ltd
+- 本ソフトウェアおよび灯体ライブラリに記載されている各社名・製品名は、それぞれの所有者の商標または登録商標です。
