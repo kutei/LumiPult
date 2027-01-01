@@ -2,6 +2,29 @@
 
 All notable releases of **LumiPult** are documented in this file.
 
+## [v3.0.0]
+
+### New Features
+- **Canonical Fixture Profile v2 & 356 Built-in Fixtures (37 Manufacturers)**:
+  - Expanded built-in catalog to **356 fixture profiles** across 37 manufacturers (333 normalized Open Fixture Library profiles under CC BY 4.0 + 8 STAGE EVOLUTION + 15 Generic reference profiles), complete with physical dimensions, beam angles, 16-bit Pan/Tilt fine channels, CMY, Shutter/Strobe/ColorWheel/Gobo/Prism ranges, and multi-cell definitions.
+  - Bundled `data/ATTRIBUTION.md` alongside `data/fixture-library.json` inside desktop installers.
+- **External Fixture Import Hub & Custom Fixture Editor**:
+  - Drag-and-drop or browse to import **OFL (`.json`)**, **GDTF 1.1/1.2 (`.gdtf` / `description.xml`)**, **QLC+ (`.qxf`)**, and LumiPult Native profiles with a full **Import Preview Modal** (mode inspection, channel role diagnostics, and App-wide User Library vs Project-only scope).
+  - Built-in **Custom Fixture Editor** modal to author, clone, and edit custom fixture definitions with multiple DMX modes, channel ranges, and physical metadata; non-built-in profiles used on stage are automatically embedded in `.lumipult` (`customProfiles`) for 100% portability.
+  - Added MCP tools for fixture profile import and custom profile authoring with CMY/shutter compilation.
+- **Pro Lighting Programmer Upgrade**:
+  - Added **Feature Bank Tabs** (`All` / `Pos` / `Color` / `Beam` / `Ctrl`) for rapid attribute navigation.
+  - Added **ProColorPicker** (2D HSV color picker, color temperature / CTO, RGB/CMY automatic conversion, UV/Lime/White/Amber sliders), **ColorWheelDisc** visual wheel selector, and **Multi-Cell Target Bar** (`All` / `1..N` / `Odd` / `Even` / 2-color `Gradient A→B`).
+  - Added interactive **Pan/Tilt XY Position Pad**, Optics controls (`Zoom` / `Focus` / `Iris` / `Frost` / `Gobo` / `Prism` with live 3D beam feedback), and **Raw Channel List** for direct access to every channel in any fixture mode.
+- **Unsaved Changes Guard & Prominent Document Status**:
+  - Added standard 3-button **Unsaved Changes** confirmation modal (`Don't Save` / `Cancel` / `Save & Close` or `Save & Continue`) on window close (Tauri native `onCloseRequested` + browser `beforeunload`), `New Empty Stage`, `Load Starter Stage`, and `Open .lumipult` (`Ctrl+O`).
+  - Added a centered high-contrast **Document Status Pill** in the top menu bar (zero impact on main panel layout) with amber `Unsaved` highlight & 1-click `Save · Ctrl+S` button, plus live OS window title synchronization (`● <filename> — LumiPult`).
+
+### Improvements & Bug Fixes
+- **Unified Dark Console Scrollbars**: Applied `color-scheme: dark` and consistent 8px translucent capsule dark scrollbars across all panels, tables, modals, and popovers.
+- **Art-Net & Open Fixture Library Attribution**: Added official Artistic Licence Art-Net™ credit in documentation and in-app `Settings -> DMX Universes & Art-Net`, plus Open Fixture Library CC BY 4.0 attribution.
+- Fixed a React 19 / Zustand infinite re-render bug when creating a new empty stage (`New Empty Stage`) with empty `groups`/`palettes`.
+
 ## [v2.0.0]
 
 ### New Features
